@@ -12,7 +12,7 @@ export default async function SlugPage({params}) {
           <div className="hidden sm:mb-8 sm:flex sm:justify-center">
               <div className="relative flex items-center justify-center gap-3 rounded-lg bg-white p-1 pr-2.5 text-sm font-medium leading-6 text-gray-600 shadow-xs ring-1 ring-gray-900/10 hover:bg-gray-50">
                 <span className="inline-block rounded-md bg-white px-2 ring-1 ring-inset ring-gray-900/10">
-                  knok knok
+                  @frogwhoeats
                 </span>
                 <Link href="#" className="inline-flex items-center justify-center gap-1">
                   <span className="absolute inset-0" aria-hidden="true"></span>
