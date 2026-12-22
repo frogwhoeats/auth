@@ -1,6 +1,5 @@
-
 "use client";
-
+import Buttons from '@/components/ui/Buttons'
 import Link from 'next/link'
 import { useEffect, useState } from "react";
 
@@ -26,7 +25,8 @@ export default function Header() {
       {/* Hero grid background */}
       <div
         aria-hidden="true"
-        className="absolute -top-[40rem] left-1/2 -z-10 h-[80rem] w-[80rem] -translate-x-1/2 rounded-full bg-hero-grid bg-[length:70px_70px] mask-image-radial-gradient"
+        className=
+        "overflow-hidden absolute -top-[40rem] left-1/2 -z-10 h-[80rem] w-[70rem] -translate-x-1/2 rounded-full bg-hero-grid bg-[length:70px_70px] mask-image-radial-gradient"
       />
 
       <header className="relative z-50 py-4 lg:py-5">
@@ -84,18 +84,7 @@ export default function Header() {
 
           {/* Desktop authentication */}
           <div className="hidden lg:flex lg:flex-1 lg:items-center lg:justify-end lg:gap-x-3">
-            <Link
-              href="/auth?service=login"
-              className="inline-block rounded-md bg-white px-3.5 py-2.5 text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-gray-900"
-            >
-              Login
-            </Link>
-            <Link
-              href="/auth?service=signup"
-              className="inline-block rounded-md bg-pink-500 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-pink-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-500"
-            >
-              Sign up
-            </Link>
+            <Buttons />
           </div>
         </nav>
 
@@ -163,18 +152,7 @@ export default function Header() {
               </div>
 
               <div className="space-y-3 py-6">
-                <Link
-                  href="/auth?service=signup"
-                  className="block rounded-md bg-pink-500 px-3.5 py-2.5 text-center text-sm font-semibold text-white shadow-xs hover:bg-pink-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-500"
-                >
-                  Sign up
-                </Link>
-                <Link
-                  href="/auth?service=login"
-                  className="block rounded-md bg-white px-3.5 py-2.5 text-center text-sm font-semibold text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-gray-900"
-                >
-                  Login
-                </Link>
+                <Buttons />
               </div>
             </div>
           </div>

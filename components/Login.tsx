@@ -5,7 +5,7 @@ export default function Login() {
     <div className="flex min-h-screen flex-col bg-gray-50">
       <div className="flex min-h-full w-full flex-1">
         <div className="flex flex-1 flex-col items-center justify-center px-6 py-12 lg:w-1/2 lg:px-8">
-          <div className="w-full max-w-sm space-y-8">
+          <div className="w-full max-w-sm space-y-8 bg-gray-50">
             <div className="text-center">
               <img
                 className="mx-auto h-12 w-auto"
