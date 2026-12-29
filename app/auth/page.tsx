@@ -1,8 +1,18 @@
+import {
+	LoginPage,
+	SignupPage
+} from '@/app/auth/authpages'
 
-export default async function AuthPage({ searchParams } : Promise<{ service? : string }>) {
-	const { service } = await searchParams
+export default async function AuthPage(
+	{ searchParams } : { searchParams : Promise<{ service? : string }>}
+	) {
 	
-	return (
-		<h1>{service}</h1>
-	)
+	const { service } = await searchParams
+
+	switch(service) {
+		case "login":
+			return <LoginPage />
+		case "signup":
+			return <SignupPage />
+	}
 }
