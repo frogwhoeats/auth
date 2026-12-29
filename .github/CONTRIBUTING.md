@@ -24,8 +24,7 @@ npm install
 npm run dev
 ```
 
-Create a `.env.local` file using `.env.example`
-as a reference.
+Create a `.env` file using `.env.public` as a reference.
 
 Never commit secrets, API keys, OAuth credentials, or database passwords.
 
@@ -54,8 +53,6 @@ Examples:
 
 1. Keep PRs focused on a single change.
 2. Explain what you changed and why.
-3. Include testing details.
 4. Link related issues.
-5. Ensure linting and builds pass.
 
-Thank you for contributing!
+Thank you for contributing! 

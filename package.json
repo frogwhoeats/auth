@@ -3,13 +3,13 @@
   "version": "0.0.1",
   "description": "authentication system built with Next.js, featuring JWT-based authentication, OAuth integrations, session management, IP-based rate limiting, and account security controls.",
   "keywords": [
-    "auth",
-    "OAuth",
+    "authentication",
+    "security",
     "JWT",
-    "Session",
-    "Management",
-    "Rate",
-    "Limiting"
+    "Rtae",
+    "Limiting",
+    "google/github",
+    "OAuth"
   ],
   "homepage": "https://github.com/frogwhoeats/auth#readme",
   "bugs": {
@@ -24,9 +24,9 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "dev" : "next dev",
+    "build" : "next build",
+    "start" : "next start"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -34,16 +34,18 @@
     "next": "^16.5.3",
     "pg": "^8.23.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "redis": "^6.4.0"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4.3.5",
     "@types/bcrypt": "^6.0.0",
-    "@types/node": "26.6.12",
+    "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
-    "@types/react": "19.3.4",
+    "@types/react": "^19.3.4",
     "tailwindcss": "^4.3.5",
-    "typescript": "7.1.2"
+    "typescript": "^7.1.2"
+  },
+  "allowScripts": {
+    "bcrypt@6.0.0": true
   }
 }
