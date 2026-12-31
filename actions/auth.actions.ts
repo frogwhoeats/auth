@@ -8,7 +8,47 @@ import {
 
 import { redirect } from 'next/navigation'
 
-export async function login(_initialState, formData: FormData) 
+export async function registerAction(_initialState, formData : FormData)
+: Promise<{ error? : string } | null> {
+	const username = formData.get('username').trim().toLowerCase()
+	const email = formData.get('email').trim().toLowerCase()
+	const password = formData.get('password')
+
+	if(!username | !email | !password) return { error : "All fields are required" }
+
+	try {
+
+		const userDoesExist = (await pool.query(
+			`
+			SELECT id
+			FROM authuser
+			WHERE email = $1
+			`, 
+		[email])).rows[0]
+
+		if(userDoesExist) {
+			return { error : "email already registered" }
+		}
+		const hashedPassword = await hashPassword(password)
+		const newUser = (await pool.query(
+			`
+			INSERT INTO authuser (username, email, password_hash)
+			VALUES ($1, $2, $3) 
+			RETURNING id
+			`, [username, email, hashedPassword]
+		)).rows[0]
+
+		createSession(newUser.id)
+
+		
+	} catch(err) {
+		return { error : `Internal Server Error: ${err.message}` }
+	}
+
+	redirect('/client')
+}
+
+export async function loginAction(_initialState, formData: FormData) 
 : Promise<{ error? : string, info? : {email : string, password : string} } | null> {
 
 	const email = formData.get('email').trim().toLowerCase()
@@ -41,9 +81,6 @@ export async function login(_initialState, formData: FormData)
 
 	redirect('/client')
 }
-
-
-
 
 
 

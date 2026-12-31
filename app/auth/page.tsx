@@ -14,5 +14,7 @@ export default async function AuthPage(
 			return <LoginPage />
 		case "signup":
 			return <SignupPage />
+		default :
+			return <LoginPage />
 	}
 }

@@ -1,10 +1,11 @@
 "use client"
 
-import { login } from '@/actions/auth.actions'
+import { loginAction } from '@/actions/auth.actions'
 import { useActionState } from 'react'
+import Link from 'next/link'
 
 export default function LoginPage() {
-	const [state, action, isLoading] = useActionState(login, { info : { email : "", password: "" } })
+	const [state, action, isLoading] = useActionState(loginAction, { info : { email : "", password: "" } })
 	return (
 		<form action={action}>
 			<label htmlFor="email">Email</label>
@@ -16,6 +17,8 @@ export default function LoginPage() {
 			<button type="submit">{isLoading ? "loading.." : "submit" }</button>
 
 			<p>{state?.error || ""}</p>
+
+			<Link href="/auth?service=signup">don't have a account?</Link>
 		</form>
 	)
 }
