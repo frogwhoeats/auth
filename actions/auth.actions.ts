@@ -3,7 +3,7 @@
 import pool from '@/lib/db/db.connection'
 import {
 	hashPassword, comparePassword,
-	createSession
+	createSession, deleteSession
 } from '@/lib/utils/auth.utils'
 
 import { redirect } from 'next/navigation'
@@ -82,6 +82,15 @@ export async function loginAction(_initialState, formData: FormData)
 	redirect('/client')
 }
 
+export async function logoutAction() {
+	await deleteSession()
+
+	redirect('/')
+}
+
+export async function deleteAction() {
+	
+}
 
 
 

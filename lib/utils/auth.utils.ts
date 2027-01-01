@@ -36,8 +36,29 @@ export async function createSession(userId : string) {
 	)
 }
 
+export async function deleteSession() {
+	const cookieStore = await cookies()
 
+	cookieStore.delete(COOKIE_NAME)
+}
 
+export async function verifySession() {
+	const cookieStore = await cookies()
+
+	const token = cookieStore.get(COOKIE_NAME)?.value
+	if(!token) return null
+
+	try {
+		const { payload } = jwtVerify(token, new TextEncoder().encode(process.env.JWT), { alg : 'HS256' })
+
+		if(!payload.sub) return null
+
+		return { userId : payload.sub }
+		
+	} catch(err) {
+		return null
+	}
+}
 
 
 
